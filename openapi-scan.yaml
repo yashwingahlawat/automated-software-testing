@@ -1,0 +1,38 @@
+env:
+  contexts:
+    - name: uat-hpc-api
+      urls:
+        - https://uat.hpc-api-test.parakhncert.org
+      includePaths:
+        - https://uat.hpc-api-test.parakhncert.org/.*
+jobs:
+  - type: openapi
+    parameters:
+      apiFile: /zap/wrk/swagger.json
+      context: uat-hpc-api
+      targetUrl: https://uat.hpc-api-test.parakhncert.org
+
+  - type: script
+    parameters:
+      file: /zap/wrk/add-header.js
+      engine: ECMA
+      name: add-auth-header
+      type: httpsender
+      action: add
+    parameters:
+      file: /zap/wrk/add-path-params.js
+      engine: ECMA
+      name: add-path-params
+      type: httpsender
+      action: add
+
+  - type: activeScan
+    parameters:
+      context: uat-hpc-api
+      policy: Default Policy
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk
+      reportFile: zap-report.html

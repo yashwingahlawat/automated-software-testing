@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  zap:
+    image: zaproxy/zap-stable
+    container_name: zap
+    working_dir: /zap/wrk
+    volumes:
+      - ./:/zap/wrk
+    command: >
+      zap.sh -addoninstall openapi
+      -cmd
+      -autorun /zap/wrk/openapi-scan.yaml
+    env_file:
+      - .env
